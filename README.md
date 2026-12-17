@@ -1,6 +1,35 @@
 # 番茄钟
 
-Windows x64 离线番茄钟。解压免安装 ZIP，双击其中的「番茄钟.exe」。运行时请保留解压目录里的其他文件。
+列车驶过山谷，门缝里的光慢慢收窄，鲸鱼浮向水面。这个 Windows 离线番茄钟有 **11 款动态主题**，画面会随倒计时变化。
+
+<p align="center">
+  <img src="docs/screenshots/rail.png" width="32%" alt="过桥 · 暮色中列车驶过高架桥，速记还剩 35 秒">
+  <img src="docs/screenshots/door.png" width="32%" alt="留门 · 猫坐在门边，等待开始 25 分钟自习">
+  <img src="docs/screenshots/whale.png" width="32%" alt="鲸息 · 深海中的鲸鱼陪伴 50 分钟写作">
+</p>
+
+**[下载 Windows x64 免安装版](https://github.com/Licht08/pomodoro-clock/releases/download/v1.4.26/pomodoro-clock-win32-x64-1.4.26.zip)** · [查看版本说明](https://github.com/Licht08/pomodoro-clock/releases/latest)
+
+完整解压 ZIP，双击「番茄钟.exe」即可离线使用。请保留同一目录下的其他文件。
+
+### 放在桌面一角
+
+把计时器收成 **236 × 104** 的迷你钟。移开鼠标，按键自动隐去。移回来或按 Tab，就能暂停、重置或置顶。
+
+<p align="center">
+  <img src="docs/screenshots/sail-mini.png" width="32%" alt="远帆迷你钟 · 按键隐藏，帆船驶向远处">
+  <img src="docs/screenshots/luna-mini.png" width="32%" alt="月渡迷你钟 · 显示暂停、重置、跳过休息和置顶按键">
+  <img src="docs/screenshots/koi-mini.png" width="32%" alt="锦游迷你钟 · 锦鲤和剩余时间进度条">
+</p>
+
+<details>
+<summary>查看「午后阅读」的计时流程</summary>
+
+读 25 分钟，歇 5 分钟，再读 25 分钟，最后休息 15 分钟。拖动时间块右边缘，就能调整每一段的时长。
+
+![计时流程编辑器，午后阅读共 70 分钟，其中专注 50 分钟、休息 20 分钟](docs/screenshots/routine.png)
+
+</details>
 
 ## 使用
 
