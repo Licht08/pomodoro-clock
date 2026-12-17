@@ -1,0 +1,364 @@
+/* Palette, typography and focal point for the illustrated clock faces. */
+:root {
+  --readout-x: 62px;
+  --readout-y: 0px;
+  --phase-y: 12px;
+  --digits: Inter, "Segoe UI", sans-serif;
+  --digit-weight: 400;
+  --keytext: var(--accent-ink);
+  --muted: color-mix(in srgb, var(--ink) 74%, var(--shell));
+  --panel: color-mix(in srgb, var(--shell) 35%, light-dark(#ffffffed, #28282bf2));
+  --input: color-mix(in srgb, var(--shell) 28%, light-dark(white, #353539));
+}
+:root[data-theme="luna"] {
+  --ink: light-dark(#27213a, #fdf3e0);
+  --shell: light-dark(#fff5eb, #191e34);
+  --focus: light-dark(#864927, #ffcf86);
+  --rest: light-dark(#245977, #8dd9e1);
+  --side: #fbecd4;
+  --digits: Georgia, "Times New Roman", serif;
+  --key: linear-gradient(140deg, #fff3d3, #e6b978 80%);
+  --keytext: #38283a;
+  --readout-x: 56px;
+}
+:root[data-theme="sound"] {
+  --ink: light-dark(#3a2a21, #fff1da);
+  --shell: light-dark(#f6ede1, #302720);
+  --focus: light-dark(#83511f, #f4c790);
+  --rest: light-dark(#40634a, #9fd3ae);
+  --key: linear-gradient(150deg, #ffebcf, #c39a69 85%);
+  --keytext: #341c0d;
+  --readout-x: 56px;
+  --digit-weight: 350;
+}
+:root[data-theme="koi"] {
+  --ink: light-dark(#153e3b, #f1fff8);
+  --shell: light-dark(#edf9f5, #102e37);
+  --focus: light-dark(#00685f, #83edda);
+  --rest: light-dark(#994129, #ffc0a2);
+  --digits: Georgia, "Times New Roman", serif;
+  --key: linear-gradient(145deg, light-dark(#198b7e, #aeffe8), light-dark(#005249, #63d1c6));
+}
+:root[data-theme="calibre"] {
+  --ink: light-dark(#362820, #f7f1df);
+  --shell: light-dark(#f6f3ed, #19191d);
+  --focus: light-dark(#805229, #f3c991);
+  --rest: light-dark(#3b676e, #9cdbdc);
+  --key: linear-gradient(140deg, #ffedcd, #d6aa72 84%);
+  --keytext: #32261e;
+  --digits: "Bahnschrift", "Segoe UI", sans-serif;
+  --digit-weight: 450;
+}
+:root[data-theme="sail"] {
+  --ink: light-dark(#11314a, #ffeed4);
+  --shell: light-dark(#f9ebd6, #172743);
+  --focus: light-dark(#914619, #ffcd93);
+  --rest: light-dark(#18596d, #95e1ea);
+  --key: linear-gradient(145deg, #ffebba, #ffa459);
+  --keytext: #34232a;
+  --side: #fff5e7;
+  --readout-x: 0px;
+  --readout-y: -26px;
+  --phase-y: -10px;
+}
+:root[data-theme="sand"] {
+  --ink: light-dark(#492c28, #fff3df);
+  --shell: light-dark(#fbf1e9, #301c23);
+  --focus: light-dark(#9a482b, #ffbc92);
+  --rest: light-dark(#6d4a7a, #ebb6ff);
+  --key: linear-gradient(145deg, light-dark(#b56645, #ffd6a4), light-dark(#8e381f, #ffac83));
+  --readout-x: -56px;
+  --digit-weight: 350;
+}
+
+#theme-choice option[value="luna"] { --theme-swatch: linear-gradient(140deg, #ffe7a3 48%, #5b567a 54%); }
+#theme-choice option[value="sound"] { --theme-swatch: linear-gradient(125deg, #ac7f52, #f7e7cc, #b48b5f); }
+#theme-choice option[value="koi"] { --theme-swatch: linear-gradient(130deg, #5ac5b3 56%, #f67340 60%); }
+#theme-choice option[value="calibre"] { --theme-swatch: radial-gradient(#ba3b40 22%, #d6b17a 30% 57%, #483322 64%); }
+#theme-choice option[value="sail"] { --theme-swatch: linear-gradient(#ffc883 45%, #417895 55%); }
+#theme-choice option[value="sand"] { --theme-swatch: linear-gradient(130deg, #f9c59d, #b65439); }
+
+:root[data-theme="road"] {
+  --shell: light-dark(#fcdfbb, #191330);
+  --ink: light-dark(#281539, #fff9db);
+  --focus: light-dark(#7d252c, #ffd173);
+  --key: light-dark(#f93b18, #ff4c2f);
+  --keytext: light-dark(#ffffff, #180c1a);
+  --side: light-dark(#fff3da, #fff6e5);
+  --rest: light-dark(#08765b, #55ecbe);
+  --readout-x: 0px;
+  --readout-y: -30px;
+  --phase-y: -11px;
+  --digit-weight: 850;
+  --digit-size: 54px;
+  --compact-x: 71px;
+  --slant: skewX(-10deg);
+}
+:root[data-theme="munch"] {
+  --shell: light-dark(#e0f445, #271748);
+  --ink: light-dark(#191413, #fafb59);
+  --focus: light-dark(#4b430c, #fdcef9);
+  --key: light-dark(#211621, #e6ff44);
+  --keytext: light-dark(#edff49, #271331);
+  --side: light-dark(#181717, #fff2d5);
+  --rest: light-dark(#234e41, #85eadf);
+  --readout-x: 48px;
+  --readout-y: 0px;
+  --phase-y: 9px;
+  --digit-weight: 870;
+  --digit-size: 55px;
+  --compact-x: 162px;
+  --slant: skewX(-5deg);
+}
+:root[data-theme="door"] {
+  --shell: light-dark(#f5dcca, #141932);
+  --ink: light-dark(#392726, #fff5de);
+  --focus: light-dark(#75492d, #f4caa3);
+  --key: light-dark(#603531, #ffdbad);
+  --keytext: light-dark(#fff4df, #302233);
+  --side: light-dark(#3d2620, #fff0dc);
+  --rest: light-dark(#21514b, #a3e6d8);
+  --readout-x: -59px;
+  --readout-y: 0px;
+  --phase-y: 9px;
+  --digit-weight: 385;
+  --digit-size: 58px;
+  --compact-x: 74px;
+}
+:root[data-theme="rail"] {
+  --shell: light-dark(#ebf1f3, #182338);
+  --ink: light-dark(#243445, #fff7df);
+  --focus: light-dark(#364962, #f8d4ae);
+  --key: light-dark(#ffdaae, #ffd492);
+  --keytext: light-dark(#33201f, #311f22);
+  --side: light-dark(#f9f7ed, #fff2d8);
+  --rest: light-dark(#146258, #9bd5d6);
+  --readout-x: 0px;
+  --readout-y: -21px;
+  --phase-y: -10px;
+  --digit-weight: 410;
+  --digit-size: 56px;
+  --compact-x: 118px;
+}
+:root[data-theme="whale"] {
+  --shell: light-dark(#ddf2ec, #0a2b46);
+  --ink: light-dark(#032f41, #e5fcff);
+  --focus: light-dark(#124656, #a6e0df);
+  --key: light-dark(#e1fffa, #adf2ec);
+  --keytext: light-dark(#032334, #152937);
+  --side: light-dark(#efffff, #e9ffff);
+  --rest: light-dark(#184758, #ffe4b0);
+  --readout-x: 59px;
+  --readout-y: 19px;
+  --phase-y: 29px;
+  --digit-weight: 375;
+  --digit-size: 52px;
+  --compact-x: 160px;
+}
+
+#theme-choice option[value="road"] { --theme-swatch: linear-gradient(#ffb565 40%, #ff402d 45% 65%, #311736 70%); }
+#theme-choice option[value="munch"] { --theme-swatch: linear-gradient(135deg, #f91e64 48%, #e4fa22 52%); }
+#theme-choice option[value="door"] { --theme-swatch: linear-gradient(105deg, #47334c 44%, #ffdc92 48% 64%, #bf7554 68%); }
+#theme-choice option[value="rail"] { --theme-swatch: linear-gradient(#c5d5e4 45%, #bb3726 49% 62%, #263f54 66%); }
+#theme-choice option[value="whale"] { --theme-swatch: linear-gradient(155deg, #d0f7eb, #3698a5 55%, #102c49); }
+
+/* Story scenes have their own focal points. Keep the same controls across themes. */
+:root:is([data-theme="road"], [data-theme="munch"], [data-theme="door"], [data-theme="rail"], [data-theme="whale"]) {
+  --compact-inset: 0px;
+  .compact-readout { top: 5px; }
+  .clock-card .time, .scene-sample .time {
+    font-size: var(--digit-size);
+    transform: var(--slant, none);
+  }
+  .scene-sample .time { translate: -50% -50%; }
+  .clock-card .long-time { font-size: 42px; }
+  .compact-clock {
+    position: relative;
+    display: block;
+    margin: 0;
+    width: 100%;
+    color: var(--ink);
+  }
+  .compact-clock .compact-time, .compact-heading {
+    position: absolute;
+    left: calc(var(--compact-x) - 8px);
+    translate: -50% 0;
+  }
+  .compact-clock .compact-time {
+    top: 17px;
+    font-size: 33px;
+    font-weight: var(--digit-weight);
+    transform: var(--slant, none);
+  }
+  .compact-clock .long-time { font-size: 26px; top: 21px; }
+  .compact-clock svg { position: absolute; top: 9px; right: 9px; opacity: .6; }
+  .compact-heading {
+    top: 2px;
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    width: 120px;
+    font-size: 11px;
+  }
+  .compact-activity { min-width: 0; max-width: 58px; }
+  .compact-status { flex: none; color: var(--accent); }
+  .compact-view { --compact-attention: var(--ink); }
+  .compact-readout:has(.compact-error:not([hidden])) .compact-heading { visibility: hidden; }
+  .compact-error { top: 3px; width: 110px; left: calc(var(--compact-x) - 8px); translate: -50% 0; text-align: center; }
+}
+:root:is([data-theme="munch"], [data-theme="whale"]) .compact-actions { justify-self: end; }
+:root:is([data-theme="door"], [data-theme="road"]) .compact-actions { justify-self: start; }
+:root[data-theme="rail"] {
+  .compact-readout { top: 0; }
+  .compact-actions {
+    align-self: end;
+    margin-bottom: 1px;
+    padding-inline: 1px 4px;
+    border-radius: 20px;
+    background: #102230a6;
+  }
+  .compact-actions button:not(.compact-start, [aria-pressed="true"]) { color: var(--side); }
+}
+:root[data-theme="road"] .clock-actions { position: relative; top: 8px; }
+:root[data-theme="munch"] .clock-actions { position: relative; top: 7px; }
+:root[data-theme="whale"] .clock-actions { position: relative; top: 5px; }
+:root[data-theme="munch"] .compact-clock .compact-time { font-size: 31px; }
+:root[data-theme="munch"] .compact-clock .long-time { font-size: 24px; }
+:root:is([data-theme="munch"], [data-theme="whale"]) .compact-clock svg { left: 9px; right: auto; }
+:root[data-theme="whale"][data-appearance="dark"] :is(.compact-heading, .phase-line, .window-bar) {
+  --muted: #f2fcff;
+  text-shadow: 0 1px 3px #03243a, 0 0 6px #062439ab;
+}
+:root[data-theme="whale"][data-appearance="dark"] .phase-badge { color: #efffff; }
+/* Local contrast only where controls cross the car, a sunbeam or the water. */
+:root[data-theme="road"] .compact-actions [data-clock-pin]:not([aria-pressed="true"]) {
+  color: #fff6e6;
+  background: #211737b8;
+}
+:root[data-theme="road"] .compact-actions [data-clock-pin][aria-pressed="false"]:hover { background: #281539; }
+:root:is([data-theme="road"], [data-theme="door"], [data-theme="whale"], [data-theme="sail"], [data-theme="rail"]) {
+  .clock-actions button:not([aria-pressed="true"]) svg,
+  .compact-actions button:not([aria-pressed="true"]) svg,
+  .compact-clock svg { filter: drop-shadow(0 1px 1.5px light-dark(#33223542, #071426ab)); }
+}
+
+/* One rounded layer prevents the shell showing through the artwork at fractional scaling. */
+:root:not([data-view="settings"]) body::before {
+  background: transparent;
+  box-shadow: var(--edge-shadow);
+}
+#scene-art, #scene-sample-art { color: var(--accent); }
+#scene-art { display: block; width: 100%; height: 100%; }
+#scene-frame {
+  position: absolute;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  inset: 4px;
+  width: calc(100% - 8px);
+  height: calc(100% - 8px);
+  border-radius: var(--face-radius);
+  corner-shape: superellipse(1.28);
+  filter: blur(.45px);
+}
+:root[data-view="compact"] #scene-art {
+  position: relative;
+  height: calc(100% + var(--compact-inset));
+}
+:root[data-view="compact"] #scene-frame {
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+}
+:root :is(.clock-track, .compact-track) { visibility: hidden; }
+:root .clock-notice .message {
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 3px 7px;
+}
+:root .phase-line { position: relative; left: var(--readout-x); top: var(--phase-y); gap: 7px; }
+:root .time { font-family: var(--digits); font-weight: var(--digit-weight); }
+:root .clock-card .time {
+  position: relative;
+  left: var(--readout-x);
+  top: var(--readout-y);
+  font-size: 54px;
+  letter-spacing: -.045em;
+}
+:root .clock-card .long-time { font-size: 44px; }
+:root[data-theme="sail"] .clock-actions { position: relative; top: 5px; }
+:root .clock-actions .icon-button:not(.play-button, [aria-pressed="true"]),
+:root[data-theme="sail"] .compact-actions button:not(.compact-start, [aria-pressed="true"]) {
+  color: var(--side, var(--ink));
+}
+:root:is([data-theme="luna"], [data-theme="sail"]) .clock-actions :is(.reset-button, .skip-button) {
+  background: #ffffff16;
+}
+:root :is(.play-button, .compact-actions .compact-start) {
+  color: var(--keytext);
+  background: var(--key);
+  box-shadow: inset 0 1px 2px #ffffff52, 0 4px 12px #2715121e;
+}
+:root:is([data-theme="sound"], [data-theme="calibre"]) .play-button {
+  box-shadow: inset 0 1px 4px #fff8, inset 0 -2px 5px #976b481c, 0 4px 12px #37221121;
+}
+:root :is(.clock-actions, .compact-actions) button:enabled:hover { filter: brightness(1.08); }
+:root :is(.clock-actions, .compact-actions) button:enabled:active { filter: brightness(.93); }
+:root :is(.clock-actions, .compact-actions) [data-clock-action]:enabled:active {
+  box-shadow: inset 0 1px 3px #27151224, 0 1px 3px #27151218;
+}
+
+/* Reserve the left side of the small clock for the miniature illustration. */
+:root:is([data-theme="luna"], [data-theme="koi"], [data-theme="calibre"], [data-theme="sand"]) {
+  .compact-clock {
+    padding-left: 34px;
+    grid-template-columns: 84px minmax(0, 1fr) 11px;
+    gap: 4px;
+  }
+  .compact-time { font-size: 31px; }
+  .compact-clock .long-time { font-size: 25px; }
+  .compact-error { left: 138px; }
+}
+:root[data-theme="sail"][data-view="compact"] {
+  --compact-inset: 4px;
+  --focus: light-dark(#763913, #ffe2af);
+  --rest: light-dark(#104e61, #b3f6fa);
+}
+:root[data-theme="sail"][data-view="compact"] .compact-status {
+  color: var(--accent);
+  text-shadow: 0 1px 3px light-dark(#fff7df, #112241);
+}
+#scene-preview {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-block: 10px;
+  border-block: 1px solid var(--line);
+}
+.scene-sample {
+  position: relative;
+  flex: none;
+  width: 320px;
+  height: 156px;
+  overflow: hidden;
+  border-radius: calc(var(--window-radius) * .75);
+  corner-shape: superellipse(1.28);
+}
+#scene-sample-art { position: absolute; width: 320px; height: 256px; top: -33px; }
+.scene-sample .time {
+  position: absolute;
+  top: calc(80px + var(--readout-y));
+  left: calc(50% + var(--readout-x));
+  transform: translate(-50%, -50%);
+  font-size: 54px;
+}
+#scene-description { color: var(--muted); line-height: 1.8; text-wrap: pretty; }
+@media (max-height: 590px) {
+  #scene-preview { padding-block: 7px; }
+  .scene-sample { zoom: .83; }
+}
+@media (max-width: 640px) {
+  #scene-preview { flex-wrap: wrap; gap: 4px; }
+  #scene-description { margin: 0; }
+}
+

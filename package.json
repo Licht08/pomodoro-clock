@@ -1,0 +1,21 @@
+{
+  "name": "pomodoro-clock",
+  "productName": "番茄钟",
+  "version": "1.4.26",
+  "description": "离线 Windows 番茄钟",
+  "private": true,
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "electron-forge start",
+    "test": "node --test",
+    "make": "electron-forge make --platform=win32 --arch=x64"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "8.0.1",
+    "@electron-forge/maker-zip": "8.0.1",
+    "electron": "45.6.1"
+  }
+}
